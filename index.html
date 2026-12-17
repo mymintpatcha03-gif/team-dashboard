@@ -1252,10 +1252,155 @@ width: 190px;
       .controls { width: 100%; }
     }
 
-    .toast-wrap { position: fixed; right: 20px; bottom: 20px; z-index: 9999; display: grid; gap: 10px; width: min(360px, calc(100vw - 40px)); pointer-events: none; }
+    .toast-wrap { position: fixed; right: 20px; top: 140px; bottom: auto; z-index: 9999; display: grid; gap: 10px; width: min(360px, calc(100vw - 40px)); pointer-events: none; }
     .toast { pointer-events: auto; display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.96); border: 1px solid rgba(223,231,242,.95); box-shadow: 0 18px 50px rgba(36,75,134,.18); animation: toastIn .25s ease both; }
     .toast-icon { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg,#16a34a,#22c55e); font-weight: 900; flex: 0 0 auto; }
     .toast-title { font-weight: 900; font-size: 14px; margin-bottom: 4px; color: var(--text); }
+    /* ========================================
+   NOTIFICATION CENTER
+======================================== */
+
+.notification-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.notification-btn {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: var(--card, #fff);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.notification-btn:hover {
+  color: #2563eb;
+  border-color: #93c5fd;
+  transform: translateY(-2px);
+}
+
+.notification-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+.notification-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: min(360px, calc(100vw - 32px));
+  background: var(--card, #fff);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(0,0,0,.16);
+  z-index: 10000;
+  overflow: hidden;
+}
+
+.notification-panel[hidden],
+.notification-count[hidden] {
+  display: none !important;
+}
+
+.notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.notification-header strong {
+  font-size: 17px;
+  font-weight: 900;
+}
+
+#notificationMarkRead {
+  border: 0;
+  background: transparent;
+  color: #3b82f6;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notification-list {
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.notification-item {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.notification-item.unread {
+  background: rgba(59,130,246,.08);
+}
+
+.notification-item-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.notification-item-message {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.notification-item-time {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+@media (max-width: 720px) {
+  .notification-panel {
+    position: fixed;
+    top: 90px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+
+  .toast-wrap {
+    top: 16px;
+    bottom: auto;
+    right: 16px;
+  }
+}
+
+/* END NOTIFICATION CENTER */
     .toast-message { font-size: 13px; color: var(--muted); line-height: 1.45; font-weight: 700; }
 .sound-toggle {
   height: 50px;
@@ -5989,16 +6134,7 @@ body, button, select, input, textarea {
   <div class="control-box">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg>
 
-<select id="monthSelect">
-  <option value="2026-11" selected>Nov 2026</option>
-  <option value="2026-10">Oct 2026</option>
-  <option value="2026-09">Sep 2026</option>
-  <option value="2026-08">Aug 2026</option>
-  <option value="2026-07">Jul 2026</option>
-  <option value="2026-06">Jun 2026</option>
-  <option value="2026-05">May 2026</option>
-  <option value="2026-04">Apr 2026</option>
-</select>
+<select id="monthSelect"></select>
 
   </div>
 
@@ -6017,6 +6153,50 @@ body, button, select, input, textarea {
   <button class="sound-toggle" id="soundToggle" type="button">
     🔕 Enable Alerts
   </button>
+
+  <!-- Notification Center -->
+<div class="notification-wrap" id="notificationWrap">
+
+  <button class="notification-btn"
+          id="notificationBtn"
+          type="button"
+          title="Notifications"
+          aria-label="Notifications"
+          aria-expanded="false">
+
+    <svg width="20" height="20"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+      <path d="M10 21h4"/>
+    </svg>
+
+    <span class="notification-count"
+          id="notificationCount" hidden>0</span>
+  </button>
+
+  <div class="notification-panel"
+       id="notificationPanel" hidden>
+
+    <div class="notification-header">
+      <strong>Notifications</strong>
+      <button type="button"
+              id="notificationMarkRead">
+        Mark all as read
+      </button>
+    </div>
+
+    <div class="notification-list"
+         id="notificationList">
+      No notifications yet
+    </div>
+
+  </div>
+</div>
 
   <button class="theme-toggle" id="themeToggle" type="button">
     🌙 Dark Mode
@@ -6256,12 +6436,27 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbx2GJYm47EI53aKt6E1uQMi
 // MONTH CONFIG
 // ======================================================
 
-// เดือนที่เปิด Dashboard แล้วให้แสดงเป็นค่าเริ่มต้น
-// Current default: November 2026 
-const DEFAULT_MONTH_KEY = '2026-11';
+
 // Spreadsheet ID ของแต่ละเดือน
 // สำคัญ: ห้ามลบ ID เดือนเก่า เพราะใช้สำหรับเลือกดูข้อมูลย้อนหลัง
 const MONTH_SHEET_IDS = {
+
+    // =========================
+  // YEAR 2027
+  // =========================
+
+  // January 2027
+  // Inbox Report - 2701
+  // '2027-01': 'PASTE_SPREADSHEET_ID_HERE',
+
+  // =========================
+  // YEAR 2026
+  // =========================
+
+
+// December 2026
+// Inbox Report - 2612
+'2026-12': '1HGZiXcbidGExFWiFMobNLH72tavWi7tTC3aYiWq1N7A',
 
 // November 2026
 // Inbox Report - 2611
@@ -6296,6 +6491,14 @@ const MONTH_SHEET_IDS = {
 };
 
 
+
+
+// เลือกเดือนล่าสุดที่มี Spreadsheet ID อัตโนมัติ
+const DEFAULT_MONTH_KEY = Object.keys(MONTH_SHEET_IDS)
+  .filter(key => MONTH_SHEET_IDS[key])
+  .sort((a, b) => b.localeCompare(a))[0];
+
+
 // ======================================================
 // MONTHLY TARGET
 // ======================================================
@@ -6304,6 +6507,19 @@ const DEFAULT_TARGET = 1000;
 
 const MONTH_LEAD_TARGETS = {
 
+    // =========================
+  // YEAR 2027
+  // =========================
+
+  // January 2027
+  // '2027-01': 1000,
+
+  // =========================
+  // YEAR 2026
+  // =========================
+
+  // December 2026
+'2026-12': 987,
 
   // November 2026
   '2026-11': 783,
@@ -6336,6 +6552,16 @@ const OVERVIEW_GOALS = { daily: 32, cr: 11, inboxMonthly: 1000 };
 
 const MONTH_OVERVIEW_GOALS = {
 
+
+  // December 2026
+'2026-12': {
+  label1: 'DAILY',
+  value1: 32,
+  label2: 'CR',
+  value2: '13%',
+  label3: 'INBOX / MONTH',
+  value3: 2325
+},
 
   // November 2026
 '2026-11': {
@@ -6868,34 +7094,69 @@ leadSearchInput.blur();
       }, 4200);
     }
 
-    function getLeadInfo(data) {
-      const monthKey = monthSelect.value || (Array.isArray(data?.monthOrder) ? data.monthOrder[0] : Object.keys(data?.months || {})[0]);
-      const view = data?.months?.[monthKey]?.views?.All || {};
-      const rows = Array.isArray(view.recentLeads) ? view.recentLeads : [];
-      const first = rows[0] || {};
-      const total = safeNumber(view.summary?.collected);
-      const signature = [monthKey, total, first.no, first.date, first.phone, first.name, first.inboxName, first.status].map((v) => safeText(v, '')).join('|');
-      return { total, first, signature };
-    }
+   // ========================================
+// NEW LEAD NOTIFICATION
+// ========================================
 
-    function checkNewLeadNotification(newData) {
-      const info = getLeadInfo(newData);
-      if (!hasLoadedOnce) {
-        lastLeadSignature = info.signature;
-        lastKnownLeadCount = info.total;
-        return;
-      }
-      if ((info.total > lastKnownLeadCount) || (info.signature && info.signature !== lastLeadSignature)) {
-        const name = safeText(info.first.name || info.first.inboxName, 'New Lead');
-        const phone = safeText(info.first.phone, 'No phone number');
-        const diff = Math.max(info.total - lastKnownLeadCount, 1);
-        const level = diff >= 5 ? 'hot' : 'good';
-        showToast(diff >= 5 ? 'High Lead Spike 🔥' : 'New Lead Added', `${name} · ${phone} · +${diff} lead`, level);
-        playAlertSound(level);
-      }
-      lastLeadSignature = info.signature;
-      lastKnownLeadCount = info.total;
-    }
+const leadNotificationSnapshots = new Map();
+
+function getLeadInfo(data) {
+  const monthKey = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Bangkok',
+    year: 'numeric',
+    month: '2-digit'
+  }).formatToParts(new Date());
+
+  const year = monthKey.find(p => p.type === 'year').value;
+  const month = monthKey.find(p => p.type === 'month').value;
+  const key = `${year}-${month}`;
+
+  const view = data?.months?.[key]?.views?.All;
+
+  if (!view || view.summary?.collected == null) {
+    return null;
+  }
+
+  const total = safeNumber(view.summary.collected);
+
+  return {
+    monthKey: key,
+    total
+  };
+}
+
+function checkNewLeadNotification(newData) {
+  const info = getLeadInfo(newData);
+
+  if (!info) return;
+
+  const previous = leadNotificationSnapshots.get(
+    info.monthKey
+  );
+
+  leadNotificationSnapshots.set(
+    info.monthKey,
+    info.total
+  );
+
+  // เปิดครั้งแรก ไม่แจ้งเตือน
+  if (previous === undefined) return;
+
+  const diff = info.total - previous;
+
+  // ไม่มี Lead เพิ่ม ไม่แจ้งเตือน
+  if (diff <= 0) return;
+
+  const level = diff >= 5 ? 'hot' : 'good';
+
+  showToast(
+    `+${diff} New Leads 🎉`,
+    `Team Monthly Total: ${info.total} leads`,
+    level
+  );
+
+  playAlertSound(level);
+}
 
     function iconCalendar() {
       return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg>`;
@@ -6998,43 +7259,53 @@ leadSearchInput.blur();
   return translateMonthLabel(monthKey || 'Unknown');
 }
 
-function renderMonthOptions(months) {  // เก็บเดือนที่กำลังเลือกอยู่
-  const currentValue = monthSelect.value || DEFAULT_MONTH_KEY;
 
-  // ใช้ MONTH_SHEET_IDS เป็นรายการเดือนหลัก
+function renderMonthOptions(months) {
+  const currentValue =
+    monthSelect.value || DEFAULT_MONTH_KEY;
+
   const monthKeys = Object.keys(MONTH_SHEET_IDS)
     .filter(key => MONTH_SHEET_IDS[key])
     .sort((a, b) => b.localeCompare(a));
 
   monthSelect.innerHTML = '';
 
-  monthKeys.forEach((key) => {
+  const yearGroups = {};
+
+  monthKeys.forEach(key => {
+    const year = key.split('-')[0];
+
+    if (!yearGroups[year]) {
+      const group = document.createElement('optgroup');
+      group.label = year;
+      yearGroups[year] = group;
+      monthSelect.appendChild(group);
+    }
+
     const option = document.createElement('option');
 
     option.value = key;
-   option.textContent = translateMonthLabel(
-  normalizeMonthLabel(key)
-).replace('November', 'Nov')
-.replace('October', 'Oct')
- .replace('September', 'Sep')
- .replace('August', 'Aug')
- .replace('July', 'Jul')
- .replace('June', 'Jun')
- .replace('May', 'May')
- .replace('April', 'Apr');
 
-    if (key === currentValue) {
-      option.selected = true;
-    }
+    option.textContent = new Date(
+      key + '-01T00:00:00Z'
+    ).toLocaleDateString('en-US', {
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC'
+    });
 
-    monthSelect.appendChild(option);
+    yearGroups[year].appendChild(option);
   });
 
-  // ถ้าค่าเดิมไม่มี ให้เลือกเดือน default
-  if (!monthKeys.includes(currentValue)) {
+  if (monthKeys.includes(currentValue)) {
+    monthSelect.value = currentValue;
+  } else if (monthKeys.includes(DEFAULT_MONTH_KEY)) {
     monthSelect.value = DEFAULT_MONTH_KEY;
+  } else if (monthKeys.length) {
+    monthSelect.value = monthKeys[0];
   }
 }
+
 
     function renderAdminOptions(admins) {
       adminSelect.innerHTML = '';
@@ -8002,9 +8273,30 @@ const sortedItems = [...items]
     const SHEET_PANCAKE_NAME = '3. data lead pancake ';
     const FOCUS_ADMINS = ['Aon On', 'Mymint Patcha', 'Thip Bejay'];
 const FOCUS_ADMINS_BY_MONTH = {
+
+  // ============================
+  // YEAR 2027
+  // ============================
+
+  // January 2027
+  // '2027-01': ['Mymint Patcha', 'Peem Pidchapa', 'Kanokwan Boonmee'],
+
+  // ============================
+  // YEAR 2026
+  // ============================
+
+  // December 2026
+  '2026-12': ['Mymint Patcha', 'Peem Pidchapa', 'Kanokwan Boonmee'],
+
+  // November 2026
   '2026-11': ['Mymint Patcha', 'Peem Pidchapa', 'Kanokwan Boonmee'],
+
+  // October 2026
   '2026-10': ['Mymint Patcha', 'Peem Pidchapa', 'Kanokwan Boonmee'],
+
+  // September 2026
   '2026-09': ['Aon On', 'Mymint Patcha', 'Peem Pidchapa']
+
 };
 
 function getFocusAdminsForMonth(monthKey) {
@@ -8013,9 +8305,17 @@ function getFocusAdminsForMonth(monthKey) {
 
 
 function filterDashboardLeadsByMonth(rows, monthKey) {
-  if (!['2026-10', '2026-11'].includes(monthKey)) {
-    return rows;
-  }
+ // กรอง Admin ตั้งแต่ October 2026 เป็นต้นไป
+// เฉพาะเดือนที่กำหนดรายชื่อ Admin ไว้แล้ว
+if (
+  monthKey < '2026-10' ||
+  !Object.prototype.hasOwnProperty.call(
+    FOCUS_ADMINS_BY_MONTH,
+    monthKey
+  )
+) {
+  return rows;
+}
 
   const admins = getFocusAdminsForMonth(monthKey);
 
@@ -8769,10 +9069,25 @@ function hideDashboardLoading() {
 }
 
  async function loadDashboardData(options = {}) {
-   const requestedMonthKey =
+   // สร้าง Dropdown ก่อนโหลดข้อมูลครั้งแรก
+if (!hasLoadedOnce) {
+  renderMonthOptions([]);
+  monthSelect.value = DEFAULT_MONTH_KEY;
+}
+
+// กำหนดเดือนที่ต้องการโหลด
+const selectedMonthKey =
   options.monthKey ||
   monthSelect.value ||
   DEFAULT_MONTH_KEY;
+
+const requestedMonthKey =
+  MONTH_SHEET_IDS[selectedMonthKey]
+    ? selectedMonthKey
+    : DEFAULT_MONTH_KEY;
+
+monthSelect.value = requestedMonthKey;
+
 
   const silent = Boolean(options.silent);
   const force = Boolean(options.force);
@@ -8817,15 +9132,6 @@ function hideDashboardLoading() {
   }, 180000);
 
   try {
-   const requestedMonthKey =
-  !hasLoadedOnce
-    ? DEFAULT_MONTH_KEY
-    : (
-        monthSelect.value &&
-        MONTH_SHEET_IDS[monthSelect.value]
-          ? monthSelect.value
-          : DEFAULT_MONTH_KEY
-      );
 
 const requestedSheetId =
   MONTH_SHEET_IDS[requestedMonthKey];
@@ -8947,20 +9253,8 @@ if (
     renderDashboard(requestedMonthKey);
     hasLoadedOnce = true;
 
-    // แจ้งเตือนเมื่อโหลดข้อมูลสำเร็จ
+   // อัปเดตสถานะเป้าหมายโดยไม่แสดง Popup
 if (!silent && requestSeq === dashboardRequestSeq) {
-  
-  const loadedMonth =
-    dashboardData?.months?.[monthSelect.value]?.label ||
-    monthSelect.options[monthSelect.selectedIndex]?.text ||
-    monthSelect.value;
-
-  showToast(
-    'Data Updated',
-    `${loadedMonth} dashboard loaded successfully.`,
-    'success'
-  );
-  showDailySummaryPopup(dashboardData);
   updateGoalStatusBadge(dashboardData);
 }
 
