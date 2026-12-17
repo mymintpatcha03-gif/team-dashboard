@@ -218,7 +218,7 @@
 .page-shell {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 10px; 
+  padding: 0 10px;
 }
 
 .topbar {
@@ -310,7 +310,7 @@
   gap: 12px;
   align-items: center;
   flex-wrap: wrap;
-  justify-content: flex-end; 
+  justify-content: flex-end;
 }
 
 .controls > * {
@@ -319,7 +319,7 @@
 
     .control-box {
       height: 50px;
-       min-width: 160px; 
+       min-width: 160px;
       display: inline-flex;
       align-items: center;
       gap: 12px;
@@ -526,12 +526,12 @@ width: 190px;
       opacity: .75;
       cursor: wait;
     }
-    
+
 
  .grid-kpi {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px; 
+  gap: 16px;
   margin-bottom: 22px;
 }
 
@@ -1207,7 +1207,7 @@ width: 190px;
     .source-link:hover {
       text-decoration: underline;
     }
-    
+
 
 
     #dashboard, #leaderboard, #sale-performance, #recent-leads {
@@ -1355,34 +1355,67 @@ width: 190px;
   color: var(--muted);
 }
 
+
 .notification-item {
-  padding: 12px;
-  border-bottom: 1px solid var(--line);
-  border-radius: 12px;
+  position: relative;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  transition: all .2s ease;
 }
 
 .notification-item.unread {
-  background: rgba(59,130,246,.08);
+  background: rgba(16,185,129,.10);
+  border: 1px solid rgba(16,185,129,.30);
+  border-left: 4px solid #10b981;
 }
 
-.notification-item-title {
+.notification-item-title,
+.notification-item > strong {
+  display: block;
   font-size: 14px;
   font-weight: 800;
   color: var(--text);
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
-.notification-item-message {
+.notification-item.unread > strong {
+  color: #059669;
+}
+
+.notification-item-message,
+.notification-item > div {
   font-size: 13px;
+  font-weight: 500;
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--text);
 }
 
-.notification-item-time {
+.notification-item-time,
+.notification-item > small {
+  display: block;
   font-size: 11px;
   color: var(--muted);
-  margin-top: 6px;
+  margin-top: 8px;
 }
+
+#notificationClearAll {
+  color: #ef4444;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#notificationClearAll:hover {
+  background: rgba(239,68,68,.10);
+  border-radius: 8px;
+}
+
 
 @media (max-width: 720px) {
   .notification-panel {
@@ -1417,11 +1450,11 @@ width: 190px;
   cursor: pointer;
   color: var(--text);
   white-space: nowrap;
-  flex: 0 0 auto; 
+  flex: 0 0 auto;
 }
     @keyframes toastIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-  
+
 
 /* ===== Compact overview layout v5 ===== */
 .main { padding: 16px 18px; }
@@ -1490,7 +1523,7 @@ width: 190px;
   .controls { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
 }
 
-  
+
 
 /* ===== v8: Colorful compact polish for KPI area ===== */
 body {
@@ -1719,7 +1752,7 @@ body {
   .status-row-count { grid-column: 2; text-align: left; font-size: 20px; }
 }
 
-  
+
 
 /* ===== V12: Premium motion, compact admin cards, alert levels, dark mode ===== */
 body { transition: background .28s ease, color .28s ease; }
@@ -1777,7 +1810,7 @@ body.dark-mode .nav-link:not(.active):hover { background:rgba(59,130,246,.10); }
 body.dark-mode .theme-toggle { background:linear-gradient(135deg,#f8fafc,#e2e8f0); color:#0f172a; }
 @media (max-width:1320px){ .admin-secondary-grid,.admin-compact-footer { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
-  
+
 
 /* ===== V13 fixes: working dark mode + cleaner long admin stat rows ===== */
 .admin-detail-list { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
@@ -1814,7 +1847,7 @@ body.dark-mode .status-list-name, body.dark-mode .status-list-count { color:#eaf
 body.dark-mode .status-list-sub { color:#9fb0c9 !important; }
 body.dark-mode .progress, body.dark-mode .admin-progress-track, body.dark-mode .status-list-progress { background:rgba(148,163,184,.18) !important; }
 
-  
+
 
 /* ===== V14 Pro Admin Card Redesign ===== */
 .admin-performance-grid { gap: 16px !important; }
@@ -2035,7 +2068,7 @@ body.dark-mode .admin-source-track { background: rgba(148,163,184,.18) !importan
 }
 body.dark-mode .admin-today-date { color:#9fb0c9 !important; }
 
-  
+
 
 
 /* ===== Lead source + sale performance additions ===== */
@@ -2709,7 +2742,7 @@ body.dark-mode .status-level-hero {
   .controls { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
 }
 
-  
+
 
 /* ===== v8: Colorful compact polish for KPI area ===== */
 body {
@@ -2938,7 +2971,7 @@ body {
   .status-row-count { grid-column: 2; text-align: left; font-size: 20px; }
 }
 
-  
+
 
 /* ===== V12: Premium motion, compact admin cards, alert levels, dark mode ===== */
 body { transition: background .28s ease, color .28s ease; }
@@ -2997,7 +3030,7 @@ body.dark-mode .nav-link:not(.active):hover { background:rgba(59,130,246,.10); }
 body.dark-mode .theme-toggle { background:linear-gradient(135deg,#f8fafc,#e2e8f0); color:#0f172a; }
 @media (max-width:1320px){ .admin-secondary-grid,.admin-compact-footer { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
-  
+
 
 /* ===== V13 fixes: working dark mode + cleaner long admin stat rows ===== */
 .admin-detail-list { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
@@ -3034,7 +3067,7 @@ body.dark-mode .status-list-name, body.dark-mode .status-list-count { color:#eaf
 body.dark-mode .status-list-sub { color:#9fb0c9 !important; }
 body.dark-mode .progress, body.dark-mode .admin-progress-track, body.dark-mode .status-list-progress { background:rgba(148,163,184,.18) !important; }
 
-  
+
 
 /* ===== V14 Pro Admin Card Redesign ===== */
 .admin-performance-grid { gap: 16px !important; }
@@ -3255,7 +3288,7 @@ body.dark-mode .admin-source-track { background: rgba(148,163,184,.18) !importan
 }
 body.dark-mode .admin-today-date { color:#9fb0c9 !important; }
 
-  
+
 
 
 /* ===== Lead source + sale performance additions ===== */
@@ -3761,6 +3794,80 @@ body.dark-mode .overview-mini-box {
   background: linear-gradient(180deg,rgba(30,41,59,.96) 0%,rgba(15,23,42,.96) 100%) !important;
   border-color: rgba(148,163,184,.20) !important;
 }
+
+
+/* NOTIFICATION CENTER - DARK MODE */
+
+body.dark-mode .notification-btn {
+  background: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+body.dark-mode .notification-btn:hover {
+  background: #263449;
+  color: #60a5fa;
+  border-color: #60a5fa;
+}
+
+body.dark-mode .notification-panel {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+  box-shadow: 0 16px 40px rgba(0,0,0,.35);
+}
+
+body.dark-mode .notification-header {
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+body.dark-mode .notification-list {
+  color: #94a3b8;
+}
+
+body.dark-mode .notification-item {
+  background: #172334;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+body.dark-mode .notification-item.unread {
+  background: #12382f;
+  border-color: #245c4c;
+  border-left: 4px solid #10b981;
+}
+
+body.dark-mode .notification-item-title,
+body.dark-mode .notification-item > strong {
+  color: #f1f5f9;
+}
+
+body.dark-mode .notification-item.unread > strong,
+body.dark-mode .notification-item.unread .notification-item-title {
+  color: #34d399;
+}
+
+body.dark-mode .notification-item-message,
+body.dark-mode .notification-item > div {
+  color: #e2e8f0;
+}
+
+body.dark-mode .notification-item-time,
+body.dark-mode .notification-item > small {
+  color: #94a3b8;
+}
+
+body.dark-mode #notificationMarkRead {
+  color: #60a5fa;
+}
+
+body.dark-mode #notificationClearAll {
+  color: #f87171;
+}
+
+
+
 
 </style>
 
@@ -6072,7 +6179,7 @@ body, button, select, input, textarea {
 
       <div class="sidebar-separator"></div>
 
-    
+
 
       <div class="sidebar-source">
         <div class="source-label">Data Source</div>
@@ -6106,7 +6213,7 @@ body, button, select, input, textarea {
           <div class="headline">
             <h2 id="pageTitle">Monthly Lead Dashboard · August 2026 · All Team</h2>
             <div class="headline-meta" id="lastUpdatedText">
-              
+
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 3v6h6"></path></svg>
               <span>August 2026 ready. Waiting for Google Sheets data...</span>
             </div>
@@ -6149,7 +6256,7 @@ body, button, select, input, textarea {
     <span>Refresh Data</span>
   </button>
 
-  
+
   <button class="sound-toggle" id="soundToggle" type="button">
     🔕 Enable Alerts
   </button>
@@ -6206,8 +6313,8 @@ body, button, select, input, textarea {
     📲 Install App
   </button>
 </div>
-</div> 
-</div> 
+</div>
+</div>
 
         <section class="grid-kpi">
           <div class="card kpi-card kpi-blue">
@@ -7081,7 +7188,173 @@ leadSearchInput.blur();
       } catch (error) { console.warn('Cannot play alert sound:', error); }
     }
 
+
+    // NOTIFICATION CENTER CONTROLLER
+    function initNotificationCenter() {
+      const btn = document.getElementById('notificationBtn');
+      const panel = document.getElementById('notificationPanel');
+      const wrap = document.getElementById('notificationWrap');
+
+      if (!btn || !panel || !wrap) return;
+
+      btn.addEventListener('click', () => {
+        panel.hidden = !panel.hidden;
+        btn.setAttribute('aria-expanded', String(!panel.hidden));
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!wrap.contains(event.target)) {
+          panel.hidden = true;
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          panel.hidden = true;
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initNotificationCenter);
+    } else {
+      initNotificationCenter();
+    }
+
+
+    // NOTIFICATION HISTORY
+    const dashboardNotificationKey = 'teamDashboardNotifications';
+
+    let dashboardNotifications = [];
+
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(dashboardNotificationKey) || '[]'
+      );
+      if (Array.isArray(saved)) {
+        dashboardNotifications = saved;
+      }
+    } catch (error) {
+      console.warn('Cannot load notifications:', error);
+    }
+
+    function persistDashboardNotifications() {
+      try {
+        localStorage.setItem(
+          dashboardNotificationKey,
+          JSON.stringify(dashboardNotifications)
+        );
+      } catch (error) {
+        console.warn('Cannot save notifications:', error);
+      }
+    }
+
+    function renderDashboardNotifications() {
+      const list = document.getElementById('notificationList');
+      const count = document.getElementById('notificationCount');
+
+      if (!list || !count) return;
+
+      const unread = dashboardNotifications.filter(
+        item => !item.read
+      ).length;
+
+      count.textContent = unread > 99 ? '99+' : String(unread);
+      count.hidden = unread === 0;
+
+      if (!dashboardNotifications.length) {
+        list.textContent = 'No notifications yet';
+        return;
+      }
+
+      list.innerHTML = '';
+
+      dashboardNotifications.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'notification-item';
+
+        if (!item.read) {
+          row.classList.add('unread');
+        }
+
+        const title = document.createElement('strong');
+        title.textContent = item.title;
+
+        const message = document.createElement('div');
+        message.textContent = item.message;
+
+        const time = document.createElement('small');
+        time.textContent = new Date(item.time).toLocaleString(
+          'en-GB',
+          { timeZone: 'Asia/Bangkok' }
+        );
+
+        row.append(title, message, time);
+        list.appendChild(row);
+      });
+    }
+
+    function saveDashboardNotification(title, message, level) {
+      dashboardNotifications.unshift({
+        title,
+        message,
+        level,
+        time: Date.now(),
+        read: false
+      });
+
+      dashboardNotifications = dashboardNotifications.slice(0, 100);
+
+      persistDashboardNotifications();
+      renderDashboardNotifications();
+    }
+
+    renderDashboardNotifications();
+
+
+    // NOTIFICATION ACTIONS
+    function initNotificationActions() {
+      const markRead = document.getElementById('notificationMarkRead');
+
+      if (!markRead) return;
+
+      markRead.addEventListener('click', () => {
+        dashboardNotifications.forEach(item => {
+          item.read = true;
+        });
+
+        persistDashboardNotifications();
+        renderDashboardNotifications();
+      });
+
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.id = 'notificationClearAll';
+      clearBtn.textContent = 'Clear all';
+      clearBtn.style.marginLeft = '10px';
+
+      markRead.insertAdjacentElement('afterend', clearBtn);
+
+      clearBtn.addEventListener('click', () => {
+        dashboardNotifications = [];
+
+        persistDashboardNotifications();
+        renderDashboardNotifications();
+      });
+    }
+
+    initNotificationActions();
+
+
+
     function showToast(title, message, level = 'info') {
+
+      if (/^\+\d+\s+New Leads?\b/i.test(title)) {
+  saveDashboardNotification(title, message, level);
+}
+
       const toast = document.createElement('div');
       toast.className = `toast alert-${level}`;
       toast.innerHTML = `<div class="toast-icon">✓</div><div><div class="toast-title">${escapeHtml(title)}</div><div class="toast-message">${escapeHtml(message)}</div></div>`;
@@ -7464,8 +7737,8 @@ const PROFILE_PHOTOS = {
   'pop': './pop.jpg',
   'queen': './Queen.jpg',
   'yuu': './Yuu.jpg'
-  
-  
+
+
 
 };
  function getProfilePhoto(name) {
@@ -8849,11 +9122,11 @@ const crmRaw = Array.isArray(sheets[SHEET_CRM_NAME])
   : [];
       const pancakeRows = pancakeRaw.map(normalizePancakeLead).filter((r) => r.owner && r.owner !== 'Unknown');
       const crmRows = crmRaw.map(normalizeCrmLead);
-      
+
       const recentRowsSource = crmRows.length ? crmRows : pancakeRows;
       const monthsMap = new Map();
       pancakeRows.forEach((row) => {
-        
+
   const date = parseSheetDate(row.dateLabel || row.date);
   const key = toMonthKey(date);
 
@@ -8904,7 +9177,7 @@ const crmRaw = Array.isArray(sheets[SHEET_CRM_NAME])
       };
 
       const months = {};
-   
+
 Array.from(monthsMap.entries()).forEach(([monthKey, rows]) => {
   const filteredRows =
     filterDashboardLeadsByMonth(rows, monthKey);
@@ -8918,7 +9191,7 @@ Array.from(monthsMap.entries()).forEach(([monthKey, rows]) => {
       // If we loaded a specific month sheet (ex. 2607) but Google date formatting parsed rows into another month,
       // also show those rows under the month selected in MONTH_SHEET_IDS. This does NOT affect June/May if they already parsed normally.
       if (requestedMonthKey && requestedMonthKey !== 'default' && !months[requestedMonthKey] && pancakeRows.length) {
-       
+
 months[requestedMonthKey] = buildMonthObject(
   requestedMonthKey,
   filterDashboardLeadsByMonth(
@@ -9151,7 +9424,7 @@ const queryParams = new URLSearchParams({
 const requestUrl =
   `${API_URL}?${queryParams.toString()}`;
 
-  
+
 
 
 
@@ -9184,8 +9457,8 @@ if (
 
     try {
       newData = JSON.parse(cleanJson);
-     
- 
+
+
     } catch (parseError) {
       console.error('API response:', textData);
       throw new Error('Apps Script did not return valid JSON');
@@ -9206,7 +9479,7 @@ if (
   requestSeq !== dashboardRequestSeq ||
   monthSelect.value !== requestedMonthKey
 ) {
- 
+
   return;
 }
 
@@ -9257,7 +9530,6 @@ if (
 if (!silent && requestSeq === dashboardRequestSeq) {
   updateGoalStatusBadge(dashboardData);
 }
-
   } catch (error) {
     console.error('Dashboard load error:', error);
 
@@ -9454,7 +9726,7 @@ renderDashboardFallback('September 2026 ready. Waiting for Google Sheets data...
 
     loadDashboardData({ silent: false });
 
-  
+
     const leadSourcePopover = document.getElementById('leadSourcePopover');
     const leadSourceToggle = document.getElementById('leadSourceToggle');
     if (leadSourcePopover && leadSourceToggle) {
@@ -9473,6 +9745,6 @@ renderDashboardFallback('September 2026 ready. Waiting for Google Sheets data...
     }
 
   </script>
- 
+
 </body>
-</html> 
+</html>
